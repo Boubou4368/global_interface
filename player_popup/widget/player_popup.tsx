@@ -4,11 +4,12 @@ import app from "ags/gtk4/app";
 import DynamicPlayer from "./load_metadata";
 import ButtonPlayer from "./load_button";
 
-export default function main_window(monitor_number: number) {
+export default function player_popup(monitor_number: number) {
     return (
         <window 
         name={`player-popup-${monitor_number}`}
         application={app}
+        namespace="player-popup"
         visible={false} class="main_media" monitor={monitor_number}
         anchor={Astal.WindowAnchor.TOP | Astal.WindowAnchor.RIGHT}
         marginTop={17}

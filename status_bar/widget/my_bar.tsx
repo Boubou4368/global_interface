@@ -9,6 +9,7 @@ import Music_info from "./music_info"
 export default function my_Bar(monitor_number: number, workspaces : Array<number>){
     const { TOP, LEFT, RIGHT } = Astal.WindowAnchor
     const time = createPoll("", 1000, "date +%H:%M")
+    // console.log(`time : ${time}`)
 
     // 1. On stocke la section gauche dans une variable
     const LeftSection = (

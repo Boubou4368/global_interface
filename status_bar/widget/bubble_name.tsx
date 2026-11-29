@@ -25,8 +25,6 @@ export default function Bubble_name({ monitor_num }: BubbleProps) {
 
     outerBox.append(labelBox);
 
-outerBox.append(labelBox);
-
     // Stockage des identifiants de signaux attachés aux fenêtres de ce moniteur
     let clientSignalIds: Array<{ client: any; id: number }> = [];
 
@@ -50,7 +48,7 @@ outerBox.append(labelBox);
 
         // Récupérer toutes les fenêtres de ce moniteur
         const clientsOnThisMonitor = hypr.get_clients().filter(c => 
-            c.get_workspace().get_id() === monitorWorkspace.get_id()
+            c.get_workspace()?.get_id() === monitorWorkspace.get_id()
         );
 
         // Réabonnement propre aux signaux notify::title pour chaque fenêtre de l'écran
@@ -66,7 +64,7 @@ outerBox.append(labelBox);
         const activeClient = hypr.get_focused_client();
 
         // CAS A : La fenêtre active globale est sur l'écran actuel
-        if (activeClient && activeClient.get_workspace().get_id() === monitorWorkspace.get_id()) {
+        if (activeClient && activeClient.get_workspace()?.get_id() === monitorWorkspace.get_id()) {
             labelBox.set_label(activeClient.get_title());
             labelBox.set_visible(true);
             outerBox.set_visible(true);

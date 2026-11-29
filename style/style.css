@@ -14,13 +14,14 @@
 window {
     background-color: rgba(0, 0, 0, 0);
     backdrop-filter: blur(10px);
+    /* border-bottom: solid 1px red; */
 }
 /*
 * status bar
 */
 .top_bar {
     background: none;
-    margin-top: 5px;
+    /* margin-top: 5px; */
 }
 
 /* 
@@ -28,11 +29,14 @@ window {
 */
 .workspaces-area {
     background: rgba(49, 45, 52, 0.625);
-    margin-left: 5px;
+    margin-left: 0px;
     padding : 0 5px;
     /* padding-left: 5px;
     padding-right: 5px; */
     border-radius: 15px;
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-top-right-radius: 3px;
 }
 .box-circle {
     background: none;
@@ -96,7 +100,9 @@ window {
 
 .label-area {
     background: rgba(49, 45, 52, 0.625);
-    border-radius: 15px;
+    border-radius: 0px;
+    border-bottom-right-radius: 15px;
+    border-bottom-left-radius: 15px;
     min-height: 42px; /* Hauteur de référence */
     padding : 0px 70px;
     color : aliceblue;
@@ -107,9 +113,11 @@ window {
 */
 .info {
     background: #312d349f;
-    border-radius: 15px;
+    /* border-radius: 15px;
     border-top-right-radius: 0px;
-    border-bottom-right-radius: 0px;
+    border-bottom-right-radius: 0px; */
+    border-top-left-radius: 3px;
+    border-bottom-left-radius: 15px;
     min-height: 42px; /* Hauteur de référence */
     /* padding : 0px 70px; */
     color : aliceblue;
@@ -140,7 +148,7 @@ window {
     border : solid 1px red; 
 } */
 .music_player {
-    padding-left: 20px;
+    padding-left: 0px;
 }
 .active_app_name{
     transition: all 2s ease;
@@ -184,7 +192,7 @@ background-image: radial-gradient(
     border-radius: 10px; 
     
     /* Un peu de padding pour donner de la place au halo autour du texte */
-    padding: 0 15px; 
+    padding: 0 12px; 
     /* margin : 8px 0; */
 
     /* border: solid 1px rgba(255, 0, 0, 0.85); */
@@ -276,3 +284,42 @@ background-image: radial-gradient(
     font-size: 20px;
     font-weight: 600;
 }
+
+/*
+* Side bar
+*/
+.side_bar {
+    background-color: rgba(49, 45, 52, 0.625);
+    /* min-height: 1011px; */
+    min-width: 250px;
+    /* max-width: 360px; */
+    border-radius: 10px;
+    /* border : solid 1px red  */
+}
+
+.notification {
+    border-radius: 10px;
+    min-width: 230px;
+    /* max-width: 340px; */
+    margin: 5px;
+    margin-bottom: 0px;
+    padding: 4px;
+    background-color: #27352A;
+}
+
+.title {
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.icon-notification {
+    margin-left: 8px;
+}
+.date_box {
+    /* border : solid 1px red; */
+    padding: 10px;
+    font-weight: 800;
+}
+/* .box_debug {
+    border: solid 1px red;
+} */
