@@ -2,6 +2,9 @@ import AstalNotifd from "gi://AstalNotifd";
 import Gtk from "gi://Gtk?version=4.0";
 import Gio from "gi://Gio";
 import Pango from "gi://Pango";
+import GLib from "gi://GLib?version=2.0";
+import Gdk from "gi://Gdk?version=4.0";
+
 
 export class Notifications_view {
     notifications : Map<number,AstalNotifd.Notification>;
@@ -31,6 +34,8 @@ export class Notifications_view {
 
     remove_notification(id : number){
         // TODO
+        this.notifications.delete(id)
+        this.update_view()
     }
 
     update_view(){
@@ -90,6 +95,17 @@ export class Notifications_view {
                 content.use_markup = false;
                 content.set_text(c);
             }
+            
+            content.connect("activate-link", (_label,uri: string)=> {
+                try {
+                    const safeUri = uri.replace(/'/g, "'\\''");
+                    GLib.spawn_command_line_async(`hyprctl dispatch exec "xdg-open '${safeUri}'"`);
+                    this.remove_notification(n[0])
+                    return true;
+                }catch (e){
+                    console.error("Cannot open the link : ", uri , e);
+                }
+            })
 
     
             const imagePath = n[1]?.get_image();
@@ -111,6 +127,16 @@ export class Notifications_view {
             dummy.append(content);
             core.append(dummy);
             core.append(icon);
+
+            const gesture = new Gtk.GestureClick()
+            gesture.set_button(Gdk.BUTTON_SECONDARY)
+            gesture.connect("pressed",()=>{
+                console.log("suppression de :", n[0])
+                this.remove_notification(n[0])
+            })
+
+            core.add_controller(gesture)
+
             this.pile_visual.append(core);
         }
     }
