@@ -50,6 +50,10 @@ voire comment faire un *enum* pour le urgency_level
 
 ## Notfications :
 
+- notifications push, en haut de l'écran. il faudrai surement fixer les tailles des modules de ma status bar.
+- fusionner mon player de musique avec mes notifications.
+- ajouter les boutons d'alimentation dans la *side bar*.
+- Gérer les sorties sons depuis la *side bar*.
 Tout part de `app.ts` qui declange deux *controllers* `notifications_controller.ts` et `media_controller.ts`
 
 ```mermaid
