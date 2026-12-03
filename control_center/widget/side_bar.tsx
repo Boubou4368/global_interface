@@ -26,7 +26,7 @@ export default function side_bar(monitor_number : number,component : Gtk.Box) {
         css_classes : ["date_box"]
     });
 
-    const timer = interval(36000, () => {
+    const timer = interval(60000, () => {
         date_label.label = `${days[date.getDay()]} ${date.getUTCDate()} ${months[date.getMonth()]}`
     })
 
