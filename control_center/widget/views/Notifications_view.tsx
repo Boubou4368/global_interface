@@ -21,7 +21,7 @@ export class Notifications_view {
             valign: Gtk.Align.START, // Empêche l'étirement vertical imposé par le parent
             halign: Gtk.Align.START, // Empêche l'étirement horizontal
             hexpand: false,
-            vexpand: false,
+            vexpand: false
         })
     }
 
@@ -42,7 +42,7 @@ export class Notifications_view {
         revealer.set_child(core);
 
         this.revealers.set(id, revealer)
-        this.pile_visual.append(revealer)
+        this.pile_visual.prepend(revealer);
 
         GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
             revealer.reveal_child = true;
@@ -51,7 +51,6 @@ export class Notifications_view {
     }
 
     remove_notification(id : number){
-        // TODO
         const revealer = this.revealers.get(id)
         if (!revealer) {
             this.notifications.delete(id);
